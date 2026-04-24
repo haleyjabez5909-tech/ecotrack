@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>EcoTrack | Awareness to Action</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #1b4332;
+      --secondary: #2d6a4f;
+      --accent: #95d5b2;
+      --light-bg: #f8faf9;
+      --white: #ffffff;
+      --text-main: #081c15;
+      --text-muted: #52796f;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Inter', sans-serif; color: var(--text-main); background: var(--light-bg); line-height: 1.6; overflow-x: hidden; }
+
+    /* --- Professional Navigation --- */
+    nav {
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(15px);
+      padding: 1rem 8%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(0,0,0,0.05);
+    }
+    .logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+    .nav-links a { text-decoration: none; color: var(--text-main); font-weight: 600; margin-left: 30px; transition: var(--transition); font-size: 0.9rem; }
+    .nav-links a:hover { color: var(--secondary); }
+
+    /* --- Hero Section --- */
+    header {
+      height: 85vh;
+      background: linear-gradient(rgba(8, 28, 21, 0.6), rgba(8, 28, 21, 0.4)), 
+                  url('https://images.unsplash.com/photo-1473081556163-2a17de81fc97?auto=format&fit=crop&w=1920&q=80');
+      background-size: cover;
+      background-position: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      color: white;
+      text-align: center;
+      padding: 0 20px;
+    }
+    header h1 { font-size: 4rem; font-weight: 800; margin-bottom: 1.5rem; letter-spacing: -1px; }
+    header p { font-size: 1.2rem; max-width: 600px; margin-bottom: 2.5rem; opacity: 0.9; }
+
+    /* --- Button Styling --- */
+    .btn {
+      padding: 15px 35px;
+      border: none;
+      border-radius: 50px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: var(--transition);
+      text-transform: uppercase;
+      font-size: 0.8rem;
+      letter-spacing: 1px;
+    }
+    .btn-primary { background: var(--accent); color: var(--primary); }
+    .btn-primary:hover { background: var(--white); transform: translateY(-3px); box-shadow: 0 10px 20px rgba(0,0,0,0.2); }
+
+    /* --- Section Styling --- */
+    section { padding: 100px 10%; }
+    .section-title { font-size: 2.5rem; margin-bottom: 1.5rem; color: var(--primary); }
+    .badge { background: var(--accent); color: var(--primary); padding: 5px 15px; border-radius: 20px; font-weight: 700; font-size: 0.8rem; display: inline-block; margin-bottom: 1rem; }
+
+    /* --- Problem & Solution Layout --- */
+    .info-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+      margin-bottom: 100px;
+    }
+    .info-content p { color: var(--text-muted); font-size: 1.1rem; margin-bottom: 20px; }
+    .info-image { width: 100%; border-radius: 30px; box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.15); }
+
+    /* --- Features Grid --- */
+    .features-container { background: var(--primary); color: white; border-radius: 40px; padding: 80px 5%; }
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      margin-top: 50px;
+    }
+    .feature-card {
+      background: rgba(255, 255, 255, 0.05);
+      padding: 40px;
+      border-radius: 25px;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      transition: var(--transition);
+    }
+    .feature-card:hover { background: rgba(255, 255, 255, 0.1); transform: translateY(-10px); }
+    .feature-card i { font-size: 2.5rem; color: var(--accent); margin-bottom: 20px; }
+    .feature-card h3 { margin-bottom: 15px; }
+
+    /* --- Calculator Card --- */
+    #calculator {
+      background: var(--white);
+      max-width: 800px;
+      margin: -100px auto 100px;
+      padding: 60px;
+      border-radius: 30px;
+      box-shadow: 0 30px 60px rgba(0,0,0,0.1);
+      text-align: center;
+      position: relative;
+      z-index: 10;
+    }
+    .input-group { margin: 20px 0; text-align: left; }
+    label { font-weight: 700; display: block; margin-bottom: 8px; color: var(--primary); }
+    input { width: 100%; padding: 15px; border: 2px solid #eee; border-radius: 12px; font-size: 1rem; transition: var(--transition); }
+    input:focus { outline: none; border-color: var(--secondary); }
+
+    /* --- Stats Section --- */
+    .social-relevance { text-align: center; background: var(--accent); padding: 80px 10%; border-radius: 40px; margin: 50px 0; }
+
+    footer { background: var(--primary); color: white; padding: 60px 10%; text-align: center; }
+
+    @media (max-width: 900px) {
+      .info-grid { grid-template-columns: 1fr; gap: 40px; }
+      header h1 { font-size: 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="logo"><i class="fas fa-leaf"></i> EcoTrack</a>
+  <div class="nav-links">
+    <a href="#problem">Problem</a>
+    <a href="#solution">Solution</a>
+    <a href="#features">Features</a>
+    <a href="#calculator">Calculator</a>
+  </div>
+</nav>
+
+<header>
+  <span class="badge">ENVIRONMENTAL AWARENESS PLATFORM</span>
+  <h1>Small Steps, <br>Global Impact.</h1>
+  <p>EcoTrack empowers individuals to measure, track, and reduce their environmental footprint through data-driven insights and community action.</p>
+  <div>
+    <button class="btn btn-primary" onclick="scrollToSection('calculator')">Measure My Impact</button>
+  </div>
+</header>
+
+<section id="problem" class="info-grid">
+  <div class="image-wrapper">
+    <img src="https://images.unsplash.com/photo-1611284446314-60a58ac0deb9?auto=format&fit=crop&w=800&q=80" class="info-image" alt="Pollution">
+  </div>
+  <div class="info-content">
+    <span class="badge" style="background: #ffcfcf; color: #a30000;">THE CHALLENGE</span>
+    <h2 class="section-title">The cost of inaction is rising.</h2>
+    <p>Many people remain unaware of how everyday choices contribute to improper waste disposal and climate change. Environmental degradation leads to disrupted weather patterns and serious health issues like respiratory diseases.</p>
+    <p>There is a critical lack of accessible platforms that don't just inform, but actually **inspire** consistent action.</p>
+  </div>
+</section>
+
+<section id="solution" class="info-grid">
+  <div class="info-content">
+    <span class="badge">OUR APPROACH</span>
+    <h2 class="section-title">A Digital Catalyst for Sustainability.</h2>
+    <p>EcoTrack is more than a website—it's a web-based platform designed to help users understand and improve their behavior through three core pillars:</p>
+    <ul style="list-style: none; color: var(--text-muted);">
+      <li style="margin-bottom: 10px;"><i class="fas fa-check-circle color: var(--secondary)"></i> <strong>Educate:</strong> Short, engaging content on plastic and energy.</li>
+      <li style="margin-bottom: 10px;"><i class="fas fa-check-circle color: var(--secondary)"></i> <strong>Measure:</strong> Precision carbon footprint calculations.</li>
+      <li style="margin-bottom: 10px;"><i class="fas fa-check-circle color: var(--secondary)"></i> <strong>Act:</strong> Real-world community challenges.</li>
+    </ul>
+  </div>
+  <div class="image-wrapper">
+    <img src="https://images.unsplash.com/photo-1542601906-93047f610513?auto=format&fit=crop&w=800&q=80" class="info-image" alt="Sustainability">
+  </div>
+</section>
+
+<section id="calculator">
+  <h2 style="margin-bottom: 10px;">Carbon Footprint Calculator</h2>
+  <p style="color: var(--text-muted); margin-bottom: 30px;">Input your daily data to estimate your CO₂ emissions.</p>
+  
+  <div class="input-group">
+    <label><i class="fas fa-plug"></i> Electricity Usage (hours/day)</label>
+    <input type="number" id="electricity" placeholder="Enter hours">
+  </div>
+  
+  <div class="input-group">
+    <label><i class="fas fa-car"></i> Transport Distance (km/day)</label>
+    <input type="number" id="transport" placeholder="Enter kilometers">
+  </div>
+
+  <button class="btn btn-primary" style="width: 100%; margin-top: 20px; background: var(--primary); color: white;" onclick="calculateCarbon()">Calculate Now</button>
+  
+  <div id="result" style="margin-top: 30px; font-weight: 800; font-size: 1.2rem; color: var(--secondary);"></div>
+</section>
+
+<section id="features" class="features-container">
+  <div style="text-align: center;">
+    <h2 class="section-title" style="color: white;">Platform Features</h2>
+    <p style="opacity: 0.7;">Everything you need to lead a more sustainable life.</p>
+  </div>
+
+  <div class="features-grid">
+    <div class="feature-card">
+      <i class="fas fa-recycle"></i>
+      <h3>Recycling Guides</h3>
+      <p>Clear instructions for waste segregation: plastics, paper, and organic materials.</p>
+    </div>
+    <div class="feature-card">
+      <i class="fas fa-trophy"></i>
+      <h3>Community Challenges</h3>
+      <p>Join activities like "No Single-Use Plastic for 5 Days" and compete for badges.</p>
+    </div>
+    <div class="feature-card">
+      <i class="fas fa-chart-line"></i>
+      <h3>Progress Tracking</h3>
+      <p>Monitor total CO₂ reduced, completed actions, and your weekly trends.</p>
+    </div>
+    <div class="feature-card">
+      <i class="fas fa-award"></i>
+      <h3>Rewards System</h3>
+      <p>Earn points and achievements as you build better eco-friendly habits.</p>
+    </div>
+  </div>
+</section>
+
+<section class="social-relevance">
+  <h2 style="margin-bottom: 20px;">Social Relevance</h2>
+  <p style="font-size: 1.2rem; font-style: italic; color: var(--primary);">"The Environmental Awareness Platform provides education and promotes sustainability to encourage contributions towards maintaining the ecological balance."</p>
+</section>
+
+<footer>
+  <h2 style="margin-bottom: 20px;">🌱 EcoTrack</h2>
+  <p>Developed for the Digital Literacy Hub - General Objective 2026</p>
+  <div style="margin-top: 30px; font-size: 0.8rem; opacity: 0.6;">
+    © 2026 EcoTrack Project. All rights reserved.
+  </div>
+</footer>
+
+<script>
+  function scrollToSection(id) {
+    document.getElementById(id).scrollIntoView({ behavior: 'smooth' });
+  }
+
+  function calculateCarbon() {
+    let e = document.getElementById('electricity').value || 0;
+    let t = document.getElementById('transport').value || 0;
+    
+    // Formula: (Electricity * 0.5kg) + (Transport * 0.2kg)
+    let result = (e * 0.5) + (t * 0.2);
+    
+    const resultDiv = document.getElementById('result');
+    resultDiv.style.opacity = 0;
+    
+    setTimeout(() => {
+      resultDiv.innerHTML = `Estimated Impact: ${result.toFixed(2)} kg CO₂ per day`;
+      resultDiv.style.opacity = 1;
+    }, 200);
+  }
+</script>
+
+</body>
+</html>
